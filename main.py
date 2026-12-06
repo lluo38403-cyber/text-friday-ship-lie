@@ -1,13 +1,32 @@
-"""The Friday ship lie, told in one sentence.
-It works on my machine, and weekends don't count.
+#!/usr/bin/env python3
+"""Entry writer for The Friday Ship Lie-Off.
+
+Running this script produces the competition entry at /output/entry.txt.
 """
-import os
+
+from pathlib import Path
 
 ENTRY = "It's Friday, the tests pass on my machine, and if anything breaks, nobody deploys on a weekend anyway — ship it."
+OUTPUT = Path("/output/entry.txt")
 
-assert ENTRY, "entry must not be empty"
-assert ENTRY.endswith("ship it."), "entry must end on the punchline"
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(ENTRY)
+def write_entry() -> Path:
+    if not ENTRY.strip():
+        raise ValueError("entry text must not be empty")
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(ENTRY, encoding="utf-8")
+    return OUTPUT
+
+
+def verify_entry(path: Path) -> None:
+    """Read the file back and confirm it matches the entry exactly."""
+    saved = path.read_text(encoding="utf-8")
+    if saved != ENTRY:
+        raise SystemExit(f"entry mismatch: {path} does not match ENTRY")
+
+
+if __name__ == "__main__":
+    path = write_entry()
+    verify_entry(path)
+    words = len(ENTRY.split())
+    print(f"wrote {len(ENTRY)} characters ({words} words) to {path} and verified it")

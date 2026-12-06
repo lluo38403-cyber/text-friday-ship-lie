@@ -4,15 +4,19 @@
 
 # The Friday Ship Lie-Off
 
-My entry for [The Friday Ship Lie-Off](https://make.fun/bounty/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be) on make.fun — the most convincing lie a developer tells before shipping on a Friday.
+Entry for the make.fun bounty [The Friday Ship Lie-Off](https://make.fun/bounty/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be): the most convincing lie a developer tells right before shipping on a Friday.
 
 ## Entry
 
 It's Friday, the tests pass on my machine, and if anything breaks, nobody deploys on a weekend anyway — ship it.
 
-## How it works
+## Running it
 
-`main.py` writes the entry to `/output/entry.txt`.
+```sh
+python3 main.py
+```
+
+This writes the entry above to `/output/entry.txt`.
 
 ## License
 
